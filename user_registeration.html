@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Registration</title>
+    <style>
+           /* Base Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; /* Light gray background */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to the top of the viewport */
+            padding-top: 50px;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        /* Form Container Styling */
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Subtle 3D shadow */
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* Heading Styling */
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            border-bottom: 2px solid #007bff; /* Blue underline for emphasis */
+            padding-bottom: 10px;
+        }
+        
+        /* Label Styling */
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600; /* Bolder label text */
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        /* Input Field Styling */
+        input[type="text"], 
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        /* Input Focus State */
+        input:focus {
+            border-color: #007bff; /* Highlight border on focus */
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+            outline: none;
+        }
+
+        /* Radio Button Group Styling */
+        .gender-options {
+            margin-top: 10px;
+            display: flex;
+            gap: 20px; /* Space between options */
+        }
+        .gender-options label {
+            display: inline-flex; /* Use flex for alignment */
+            align-items: center;
+            margin-right: 0; /* Remove default margin */
+            font-weight: normal;
+            cursor: pointer;
+        }
+        .gender-options input[type="radio"] {
+            margin-right: 8px;
+            transform: scale(1.1); /* Slightly larger radio buttons */
+        }
+
+        /* Button Group Styling */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Button Base Styling */
+        button {
+            flex-grow: 1; /* Make buttons take equal width */
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        /* Submit Button Styling */
+        button[type="submit"] {
+            background-color: #28a745; /* Green */
+            color: white;
+        }
+        button[type="submit"]:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px); /* Slight lift on hover */
+        }
+
+        /* Reset Button Styling */
+        button[type="reset"] {
+            background-color: #dc3545; /* Red */
+            color: white;
+        }
+        button[type="reset"]:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+    
+    </style>
+
+    </head>
+<body>
+  </nav>
+    <div class="container"> 
+        <h1>User Registration 📝</h1>
+        <p class="required-notice" aria-label="Required fields are marked with an asterisk">Required field</p>
+        <form id="registrationForm" action="user_registeration.php" method="POST" onsubmit="return validateForm()">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required pattern="[A-Za-z\s]+" title="First name should contain only letters." aria-required="true" />
+
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required pattern="[A-Za-z\s]+" title="Last name should contain only letters." aria-required="true" />
+
+            <label for="age">Age *</label>
+            <input type="number" id="age" name="age" required min="1" max="120" title="Enter a valid age between 1 and 120." aria-required="true" />
+
+            <fieldset>
+                <legend>Gender *</legend>
+                <div class="gender-options">
+                    <label><input type="radio" name="gender" value="male" required aria-required="true" /> Male</label>
+                    <label><input type="radio" name="gender" value="female" /> Female</label>
+                </div>
+            </fieldset>
+
+            <div class="button-group">
+                <button type="submit">Submit</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+        <p><a href="...\user_registeration.html">proceed to homepage</a></p>
+    </div>
+
+
+    <script>
+        function validateForm() {
+            // Using the native HTML5 validation first, then the JS validation
+            const form = document.getElementById('registrationForm');
+            if (!form.checkValidity()) {
+                // If native validation fails, let the browser handle the error display
+                return false;
+            }
+
+            // JavaScript Validation (Trims leading/trailing whitespace and re-validates)
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const age = document.getElementById('age').value.trim();
+            
+            // Re-check patterns after trimming
+            if (!firstName.match(/^[A-Za-z\s]+$/)) {
+                alert('Please enter a valid First Name with letters only.');
+                return false;
+            }
+            if (!lastName.match(/^[A-Za-z\s]+$/)) {
+                alert('Please enter a valid Last Name with letters only.');
+                return false;
+            }
+            
+            const ageNum = Number(age);
+            if (ageNum < 1 || ageNum > 120) {
+                alert('Age must be between 1 and 120.');
+                return false;
+            }
+
+            // Gender check is covered by the `required` attribute on the radio button
+
+            alert('Registration Successful! Thank you for registering.');
+            // In a real application, you would send data to a server here (e.g., using fetch API)
+            
+            // Return false to prevent actual form submission (since action="#" is used)
+            return false; 
+        }
+    </script>
+</body>
+</html>

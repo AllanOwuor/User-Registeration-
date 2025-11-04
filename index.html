@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Details with Sidebar Navigation</title>
+  <style>
+    /* Reset box-sizing */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #4CAF50;
+      padding: 20px 0;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: fixed;
+      height: 100vh;
+      overflow: auto;
+    }
+    .sidebar h2 {
+      color: white;
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: white;
+      padding: 12px 25px;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+      font-weight: 600;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background-color: #45a049;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 40px 30px;
+      flex-grow: 1;
+    }
+
+    /* Responsive Table */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 700px;
+      margin: 20px auto 0;
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    caption {
+      font-size: 2rem;
+      font-weight: 700;
+      padding: 20px;
+      background-color: #4CAF50;
+      color: white;
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    thead {
+      background-color: #4CAF50;
+      color: white;
+      font-weight: 600;
+      text-align: left;
+    }
+    th, td {
+      padding: 15px 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        justify-content: center;
+        padding: 10px 0;
+      }
+      .sidebar a {
+        padding: 10px 15px;
+        margin: 0 10px;
+        width: auto;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 20px 15px;
+      }
+      table {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <h2>Menu</h2>
+    <a href="#" class="active">User Details</a>
+    <a href="#">User Registration</a>
+    <a href="#">User Records</a>
+    <a href="#">Settings</a>
+  </nav>
+
+  <div class="main-content">
+    <table>
+      <caption>User Details</caption>
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Age</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>John</td>
+          <td>Doe</td>
+          <td>28</td>
+        </tr>
+        <tr>
+          <td>Jane</td>
+          <td>Smith</td>
+          <td>34</td>
+        </tr>
+        <!-- Add more rows as needed -->
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
